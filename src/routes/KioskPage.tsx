@@ -113,8 +113,8 @@ function HolidayModal({
       <div className="flex flex-col items-center gap-4">
         <p className="text-sm text-slate-500 text-center">
           {turningOn
-            ? `Chores earn full points until the holiday ends at ${formatRolloverHour(rolloverHour)}.`
-            : 'Chores go back to school-day points (⅓).'}
+            ? `Chores earn full points until the holiday ends at ${formatRolloverHour(rolloverHour)}. Chores already done today are topped up to full points.`
+            : 'Chores go back to school-day points (⅓), including chores already done today.'}
         </p>
         {requirePin ? (
           <PinKeypad onComplete={submit} error={error} />

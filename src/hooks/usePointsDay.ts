@@ -35,7 +35,13 @@ export function useSetHoliday() {
       const { error } = await supabase.rpc('set_holiday', { p_on: on, p_pin: pin })
       if (error) throw error
     },
-    onSuccess: () => invalidatePointsQueries(queryClient),
+    // set_holiday also re-prices chores already done today (0038), so
+    // balances, history and pending approvals change too.
+    onSuccess: () => {
+      invalidatePointsQueries(queryClient)
+      queryClient.invalidateQueries({ queryKey: ['pointsHistory'] })
+      queryClient.invalidateQueries({ queryKey: ['choreApprovals'] })
+    },
   })
 }
 
